@@ -1,5 +1,4 @@
-import type { IExecuteFunctions, INodeExecutionData } from 'n8n-workflow';
-import { OptionsWithUri } from 'request';
+import type { IExecuteFunctions, INodeExecutionData, LegacyRequestOptions } from 'n8n-workflow';
 
 export async function export_base(
 	this: IExecuteFunctions,
@@ -14,7 +13,7 @@ export async function export_base(
 	const ignore_asset = this.getNodeParameter('ignore_asset', index) as boolean;
 	const file_name = (this.getNodeParameter('file_name', index) as string) || 'export.dtable';
 
-	const options: OptionsWithUri = {
+	const options: LegacyRequestOptions = {
 		method: 'GET',
 		qs: {
 			ignore_asset: ignore_asset,

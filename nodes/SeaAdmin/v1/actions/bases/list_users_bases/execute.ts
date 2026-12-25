@@ -1,5 +1,4 @@
-import type { IExecuteFunctions, IDataObject, INodeExecutionData } from 'n8n-workflow';
-import { OptionsWithUri } from 'request';
+import type { IExecuteFunctions, IDataObject, INodeExecutionData, LegacyRequestOptions } from 'n8n-workflow';
 
 export async function list_users_bases(
 	this: IExecuteFunctions,
@@ -14,7 +13,7 @@ export async function list_users_bases(
 	const page = this.getNodeParameter('page', index) as number;
 	const user_id = this.getNodeParameter('user_id', index) as string;
 
-	const options: OptionsWithUri = {
+	const options: LegacyRequestOptions = {
 		method: 'GET',
 		qs: {
 			per_page: per_page,

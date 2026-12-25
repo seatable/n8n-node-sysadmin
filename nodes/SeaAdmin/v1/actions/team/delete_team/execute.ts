@@ -1,5 +1,4 @@
-import type { IExecuteFunctions, IDataObject, INodeExecutionData } from 'n8n-workflow';
-import { OptionsWithUri } from 'request';
+import type { IExecuteFunctions, IDataObject, INodeExecutionData, LegacyRequestOptions } from 'n8n-workflow';
 
 export async function delete_team(
 	this: IExecuteFunctions,
@@ -12,7 +11,7 @@ export async function delete_team(
 	// get parameters
 	const org_id = this.getNodeParameter('org_id', index) as string;
 
-	const options: OptionsWithUri = {
+	const options: LegacyRequestOptions = {
 		method: 'DELETE',
 		qs: {},
 		body: {},

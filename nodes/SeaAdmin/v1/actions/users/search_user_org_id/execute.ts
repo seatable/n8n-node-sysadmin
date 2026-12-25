@@ -1,5 +1,4 @@
-import type { IExecuteFunctions, IDataObject, INodeExecutionData } from 'n8n-workflow';
-import { OptionsWithUri } from 'request';
+import type { IExecuteFunctions, IDataObject, INodeExecutionData, LegacyRequestOptions } from 'n8n-workflow';
 
 export async function search_user_org_id(
 	this: IExecuteFunctions,
@@ -13,7 +12,7 @@ export async function search_user_org_id(
 	const org_id = this.getNodeParameter('org_id', index) as string;
 	const limit = this.getNodeParameter('limit', index) as number;
 
-	const options: OptionsWithUri = {
+	const options: LegacyRequestOptions = {
 		method: 'GET',
 		qs: { query: query, org_id: org_id, limit: limit },
 		body: {},
