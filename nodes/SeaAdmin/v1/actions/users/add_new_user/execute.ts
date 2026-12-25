@@ -1,5 +1,4 @@
-import type { IExecuteFunctions, IDataObject, INodeExecutionData } from 'n8n-workflow';
-import { OptionsWithUri } from 'request';
+import type { IExecuteFunctions, IDataObject, INodeExecutionData, LegacyRequestOptions } from 'n8n-workflow';
 
 export async function add_new_user(
 	this: IExecuteFunctions,
@@ -22,7 +21,7 @@ export async function add_new_user(
 	body.append('is_staff', is_staff);
 	body.append('is_active', is_active);
 
-	const options: OptionsWithUri = {
+	const options: LegacyRequestOptions = {
 		method: 'POST',
 		qs: {},
 		body,

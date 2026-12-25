@@ -1,5 +1,4 @@
-import type { IExecuteFunctions, IDataObject, INodeExecutionData } from 'n8n-workflow';
-import { OptionsWithUri } from 'request';
+import type { IExecuteFunctions, IDataObject, INodeExecutionData, LegacyRequestOptions } from 'n8n-workflow';
 
 export async function list_teams(
 	this: IExecuteFunctions,
@@ -14,7 +13,7 @@ export async function list_teams(
 	const per_page = this.getNodeParameter('per_page', index) as string;
 	const role = this.getNodeParameter('role', index) as boolean;
 
-	const options: OptionsWithUri = {
+	const options: LegacyRequestOptions = {
 		method: 'GET',
 		qs: {
 			page: page,

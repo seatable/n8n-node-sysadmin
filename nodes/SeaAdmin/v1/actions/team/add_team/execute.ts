@@ -1,5 +1,4 @@
-import type { IExecuteFunctions, IDataObject, INodeExecutionData } from 'n8n-workflow';
-import { OptionsWithUri } from 'request';
+import type { IExecuteFunctions, IDataObject, INodeExecutionData, LegacyRequestOptions } from 'n8n-workflow';
 
 export async function add_team(
 	this: IExecuteFunctions,
@@ -15,7 +14,7 @@ export async function add_team(
 	const admin_name = this.getNodeParameter('admin_name', index) as string;
 	const with_workspace = this.getNodeParameter('with_workspace', index) as boolean;
 
-	const options: OptionsWithUri = {
+	const options: LegacyRequestOptions = {
 		method: 'POST',
 		qs: {},
 		body: {

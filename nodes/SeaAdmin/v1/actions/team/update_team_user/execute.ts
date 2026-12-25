@@ -1,5 +1,4 @@
-import type { IExecuteFunctions, IDataObject, INodeExecutionData } from 'n8n-workflow';
-import { OptionsWithUri } from 'request';
+import type { IExecuteFunctions, IDataObject, INodeExecutionData, LegacyRequestOptions } from 'n8n-workflow';
 
 export async function update_team_user(
 	this: IExecuteFunctions,
@@ -23,7 +22,7 @@ export async function update_team_user(
 	const quota_total = this.getNodeParameter('quota_total', index) as string;
 
 	let body: FormData = new FormData();
-	let options: OptionsWithUri = {
+	let options: LegacyRequestOptions = {
 		method: 'PUT',
 		qs: {},
 		body,
@@ -31,7 +30,7 @@ export async function update_team_user(
 		json: true,
 	};
 
-	function checkAndSet(options: OptionsWithUri, body_variable: string, key: string) {
+	function checkAndSet(options: LegacyRequestOptions, body_variable: string, key: string) {
 		if (body_variable !== '') {
 			body.append(key, body_variable);
 		}

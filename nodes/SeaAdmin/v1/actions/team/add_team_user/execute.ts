@@ -1,5 +1,4 @@
-import type { IExecuteFunctions, IDataObject, INodeExecutionData } from 'n8n-workflow';
-import { OptionsWithUri } from 'request';
+import type { IExecuteFunctions, IDataObject, INodeExecutionData, LegacyRequestOptions } from 'n8n-workflow';
 
 export async function add_team_user(
 	this: IExecuteFunctions,
@@ -20,7 +19,7 @@ export async function add_team_user(
 	body.append('name', name);
 	body.append('with_workspace', with_workspace);
 
-	const options: OptionsWithUri = {
+	const options: LegacyRequestOptions = {
 		headers: {
 			Accept: 'application/json',
 		},

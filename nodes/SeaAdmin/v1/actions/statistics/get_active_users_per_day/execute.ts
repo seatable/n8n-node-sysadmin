@@ -1,5 +1,4 @@
-import type { IExecuteFunctions, IDataObject, INodeExecutionData } from 'n8n-workflow';
-import { OptionsWithUri } from 'request';
+import type { IExecuteFunctions, IDataObject, INodeExecutionData, LegacyRequestOptions } from 'n8n-workflow';
 
 export async function get_active_users_per_day(
 	this: IExecuteFunctions,
@@ -13,7 +12,7 @@ export async function get_active_users_per_day(
 	const start = this.getNodeParameter('start', index) as string;
 	const end = this.getNodeParameter('end', index) as string;
 
-	const options: OptionsWithUri = {
+	const options: LegacyRequestOptions = {
 		method: 'GET',
 		qs: {
 			start: start,

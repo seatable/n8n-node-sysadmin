@@ -1,5 +1,4 @@
-import type { IExecuteFunctions, IDataObject, INodeExecutionData } from 'n8n-workflow';
-import { OptionsWithUri } from 'request';
+import type { IExecuteFunctions, IDataObject, INodeExecutionData, LegacyRequestOptions } from 'n8n-workflow';
 
 export async function reset_user_password(
 	this: IExecuteFunctions,
@@ -10,7 +9,7 @@ export async function reset_user_password(
 
 	const user_id = this.getNodeParameter('user_id', index) as string;
 
-	const options: OptionsWithUri = {
+	const options: LegacyRequestOptions = {
 		method: 'PUT',
 		qs: {},
 		body: {},
