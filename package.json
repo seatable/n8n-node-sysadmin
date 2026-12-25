@@ -48,6 +48,9 @@
 	"overrides": {
 		"@typescript-eslint/typescript-estree": {
 			"minimatch": "^9.0.7"
+		},
+		"n8n-workflow": {
+			"form-data": "^4.0.6"
 		}
 	}
 }
